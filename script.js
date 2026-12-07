@@ -39,7 +39,8 @@ icons.append(trackA, trackB)
 
 ;[
   ["#description h1, #description p", 100],
-  ["#projects h1, #hard-skills h1", 0],
+  ["#experience h1, #projects h1, #hard-skills h1", 0],
+  [".experience-item", 120],
   ["#projects-links a", 90],
   ["#icons", 0],
   ["hr", 0],

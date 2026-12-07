@@ -174,9 +174,9 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
 @keyframes drift-b { to { transform: translate(260px, -180px) scale(0.9); } }
 #right-column > * { position: relative; z-index: 1; }
 
-#description, #projects, #hard-skills { width: 100%; max-width: 1040px; counter-increment: section; }
+#description, #experience, #projects, #hard-skills { width: 100%; max-width: 1040px; counter-increment: section; }
 
-#description h1::before, #projects h1::before, #hard-skills h1::before {
+#description h1::before, #experience h1::before, #projects h1::before, #hard-skills h1::before {
   content: "0" counter(section);
   display: inline-grid;
   place-items: center;
@@ -195,13 +195,89 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
 }
 
 #description { padding: clamp(48px, 10vh, 96px) var(--pad-x) 40px; }
-#description h1, #projects h1, #hard-skills h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin-bottom: 26px; }
+#description h1, #experience h1, #projects h1, #hard-skills h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin-bottom: 26px; }
 #description h1 span, #description h1 { line-height: 1.15; }
 #description p { max-width: 70ch; color: var(--text-soft); font-size: clamp(0.97rem, 1.1vw, 1.06rem); line-height: 1.8; }
 #description p + p { margin-top: 16px; }
 #description strong {
   font-weight: 600;
   color: #fff;
+}
+
+#experience { padding: 40px var(--pad-x); }
+#experience-list { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 28px; }
+#experience-list::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--a1), rgba(122, 162, 247, 0.08));
+}
+.experience-item {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(160deg, rgba(59, 66, 81, 0.6), rgba(42, 48, 61, 0.6)) padding-box,
+    linear-gradient(140deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.experience-item::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: -28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 2px solid var(--a1);
+  box-shadow: 0 0 0 4px rgba(122, 162, 247, 0.1);
+}
+.experience-item:first-child::before { background: var(--a1); }
+.experience-item:hover { transform: translateX(4px); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8); }
+.experience-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.experience-header h2 { font-family: "Sora", "Inter", sans-serif; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.experience-period {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.experience-company { margin-top: 4px; font-size: 0.92rem; font-weight: 600; color: var(--a1); }
+.experience-description { margin-top: 12px; max-width: 70ch; color: var(--text-soft); font-size: 0.97rem; line-height: 1.75; }
+.experience-highlights { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-width: 70ch; list-style: none; }
+.experience-highlights li { position: relative; padding-left: 18px; color: var(--text-soft); font-size: 0.93rem; line-height: 1.65; }
+.experience-highlights li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--a1);
+  transform: rotate(45deg);
+}
+.experience-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; list-style: none; }
+.experience-tags li {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  background: rgba(122, 162, 247, 0.08);
+  border: 1px solid rgba(122, 162, 247, 0.18);
 }
 
 #projects { padding: 40px var(--pad-x); }
