@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Eduardo Alves - Desenvolvedor Full Stack com foco em Back-end (Java, Spring Boot) e Front-end (React)." />
     <meta name="theme-color" content="#212833" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>Eduardo Alves</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,10 +31,10 @@
             <a href="https://github.com/coalatz" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <ion-icon name="logo-github"></ion-icon>
             </a>
-            <a href="https://github.com/coalatz" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <a href="https://wa.me/5588997090330" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <ion-icon name="logo-whatsapp"></ion-icon>
             </a>
-            <a href="https://github.com/coalatz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/eduard-alvves/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <ion-icon name="logo-linkedin"></ion-icon>
             </a>
             <a href="mailto:eduardobnb1@gmail.com" aria-label="E-mail">
@@ -121,11 +124,137 @@
       <h1>Meus Projetos</h1>
     
     <div id="projects-links">
-      <a href="https://github.com/coalatz/appRace" target="_blank" rel="noopener noreferrer">App Race</a>
-      <a href="https://github.com/coalatz/belezasQxd" target="_blank" rel="noopener noreferrer">Belezas Quixada</a>
-      <a href="https://github.com/coalatz/RestApi_BookStore" target="_blank" rel="noopener noreferrer">Book Store</a>
-       <a href="https://github.com/coalatz/linktree" target="_blank" rel="noopener noreferrer">Linktree</a>
-       <a href="https://www.zentrixcode.com.br" target="_blank" rel="noopener noreferrer">Zentrix Code</a>
+      <h2 class="projects-group-title">Sistemas</h2>
+      <div class="projects-grid">
+        <article class="project-card project-card--featured">
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="pulse-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://github.com/coalatz/hiperautos-logs/tree/develop" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>Hiperautos Log Monitor</h3>
+          <p>Stack de observabilidade para ambientes Docker. O Vector coleta os logs dos containers em tempo real, uma API em Spring Boot analisa cada ocorrência com IA apontando categoria, causa e solução, e o Grafana exibe tudo em dashboards. Imagens publicadas automaticamente via GitHub Actions.</p>
+          <ul class="project-tags">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>IA (Groq)</li>
+            <li>PostgreSQL</li>
+            <li>Grafana</li>
+            <li>Vector</li>
+            <li>Docker</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--featured">
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="speedometer-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://apprace-3.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Swagger</a>
+              <a href="https://github.com/coalatz/appRace" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>API</a>
+              <a href="https://github.com/coalatz/front_race" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Front</a>
+            </div>
+          </div>
+          <h3>Race</h3>
+          <p>Sistema full stack para gestão de corredores e treinos. API REST em Spring Boot com documentação Swagger, tratamento global de erros e testes, consumida por um front-end em React.</p>
+          <ul class="project-tags">
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>React</li>
+            <li>Swagger</li>
+            <li>JUnit</li>
+            <li>Docker</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="projects-group-title">Sites</h2>
+      <div class="projects-grid projects-grid--sites" data-swipe-track>
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">trap-xi.vercel.app</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/trap-1.jpg" alt="Tela de entrada do site TRAPXHOLICX" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-2.jpg" alt="Página inicial do TRAPXHOLICX com contagem regressiva" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-3.jpg" alt="Seção do evento no TRAPXHOLICX" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-4.jpg" alt="Seção Quem somos do TRAPXHOLICX" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="flash-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://trap-xi.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a href="https://github.com/coalatz/trap" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>TRAPXHOLICX</h3>
+          <p>Site de evento com identidade visual imersiva, tela de entrada interativa, galeria e divulgação das edições, pensado primeiro para o celular.</p>
+          <ul class="project-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">liz-lilac.vercel.app</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/liz-1.jpg" alt="Tela de entrada do convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-2.jpg" alt="Página inicial do convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-3.jpg" alt="Seção da história no convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-4.jpg" alt="Formulário de confirmação de presença do convite Clara Liz" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="gift-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://liz-lilac.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a href="https://github.com/coalatz/liz" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>Convite Clara Liz</h3>
+          <p>Convite de aniversário interativo e responsivo, com confirmação de presença direto pelo WhatsApp.</p>
+          <ul class="project-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">zentrixcode.com.br</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/zentrix-1.jpg" alt="Seção Sobre do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-2.jpg" alt="Serviços do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-3.jpg" alt="Missão do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-4.jpg" alt="Soluções do site Zentrix Code" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://www.zentrixcode.com.br" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+            </div>
+          </div>
+          <h3>Zentrix Code</h3>
+          <p>Site institucional de empresa de tecnologia, com apresentação de serviços, missão e contato pelo WhatsApp.</p>
+        </article>
+      </div>
     </div>
     </div>
     
