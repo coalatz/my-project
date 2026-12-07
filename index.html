@@ -1,15 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Eduardo Alves - Desenvolvedor Full Stack com foco em Back-end (Java, Spring Boot) e Front-end (React)." />
+    <meta name="theme-color" content="#212833" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>Eduardo Alves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="main-container">
         <div id="left-column">
-            <img src="assets/avatar-light.png" alt="imagem minha" />
+            <img src="assets/avatar-light.png" alt="Foto de Eduardo Alves" />
             <h1>Eduardo Alves</h1>
 
             <div id="phrase">
@@ -19,16 +28,16 @@
             </div>
 
             <div id="contact-icons">
-            <a href="https://github.com/coalatz" target="_blank" rel= >
+            <a href="https://github.com/coalatz" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <ion-icon name="logo-github"></ion-icon>
             </a>
-            <a href="https://github.com/coalatz" target="_blank" rel= >
+            <a href="https://wa.me/5588997090330" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <ion-icon name="logo-whatsapp"></ion-icon>
             </a>
-            <a href="https://github.com/coalatz" target="_blank" rel= >
+            <a href="https://www.linkedin.com/in/eduard-alvves/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <ion-icon name="logo-linkedin"></ion-icon>
             </a>
-            <a href="mailto:eduardobnb1@gmail.com" target="_blank" rel= >
+            <a href="mailto:eduardobnb1@gmail.com" aria-label="E-mail">
                 <ion-icon name="mail-outline"></ion-icon>
             </a>
             </div>   
@@ -37,27 +46,215 @@
         <div id="description">
         <h1>Desenvolvedor full stack</h1>
          <p>
-            Sou Desenvolvedor Full Stack com foco em Back-end, especializado na criação de soluções escaláveis, seguras e de alta performance. Possuo sólida experiência no desenvolvimento de APIs RESTful utilizando o <strong>Spring Framework</strong> (Spring Boot, Spring Data JPA, Spring Security) e na integração com bancos de dados relacionais como <strong>PostgreSQL e MySQL</strong>.
+            Desenvolvedor Full Stack com foco em Back-end, criando APIs RESTful escaláveis, seguras e de alta performance com o <strong>Spring Framework</strong> (Spring Boot, Data JPA, Security) e bancos relacionais como <strong>PostgreSQL e MySQL</strong>.
         </p>
-        
+
         <p>
-            No Front-end, atuo com <strong>React</strong>, desenvolvendo interfaces modernas e responsivas que se conectam eficientemente às aplicações de back-end. Minha experiência também abrange <strong>containerização com Docker</strong>, documentação de APIs com Swagger e versionamento de código utilizando <strong>Git</strong>.
+            No Front-end, desenvolvo interfaces modernas e responsivas com <strong>React</strong>. Trabalho com Swagger, <strong>Git</strong> e testes automatizados (<strong>JUnit, Mockito</strong>), sempre priorizando boa arquitetura e qualidade de código.
         </p>
-        
+
         <p>
-            Busco constantemente aprimorar minhas habilidades, aplicando boas práticas de arquitetura, qualidade de código e automação de testes (<strong>JUnit, Mockito</strong>) para entregar soluções eficientes e bem estruturadas. Meu objetivo é continuar evoluindo como <strong>Desenvolvedor Full Stack</strong>, contribuindo para projetos que valorizam inovação, desempenho e qualidade.
+            Também tenho experiência com <strong>DevOps e infraestrutura</strong>, trabalhando com ambientes na <strong>AWS</strong>, deploys com <strong>Docker</strong> e CapRover, proxy reverso com <strong>Nginx</strong>, redes seguras e VPNs, além de mensageria e automações com Node&#8209;RED em arquiteturas orientadas a eventos.
         </p>
+    </div>
+    <hr>
+    <div id="experience">
+      <h1>Experiência</h1>
+
+      <div id="experience-list">
+        <div class="experience-item">
+          <div class="experience-header">
+            <h2>Desenvolvedor Full Stack</h2>
+            <span class="experience-period">mar 2026 — atual</span>
+          </div>
+          <p class="experience-company">Tiger Tecnologia</p>
+          <p class="experience-description">
+            Desenvolvimento e evolução do sistema principal da empresa, unindo back-end e infraestrutura em nuvem com foco em arquitetura escalável, alta disponibilidade e na experiência de desenvolvimento do time.
+          </p>
+          <ul class="experience-highlights">
+            <li>APIs RESTful em Java com MongoDB, com interceptors que injetam contexto e regras de negócio nas operações de banco.</li>
+            <li>Microsserviços em TypeScript, interfaces em React e comunicação assíncrona com mensageria orientada a eventos.</li>
+            <li>Infraestrutura na AWS com Docker, CapRover, Nginx e VPNs, além de automações com Node&#8209;RED.</li>
+          </ul>
+          <ul class="experience-tags">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>MongoDB</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>AWS</li>
+            <li>Docker</li>
+            <li>Nginx</li>
+            <li>Node-RED</li>
+          </ul>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <h2>Desenvolvedor Full Stack</h2>
+            <span class="experience-period">mai 2026 — jul 2026</span>
+          </div>
+          <p class="experience-company">C2A</p>
+          <p class="experience-description">
+            Refatoração de projetos e desenvolvimento de uma plataforma SaaS multi-tenant com inteligência artificial para gestão financeira, capaz de integrar ERPs automaticamente a partir da documentação de cada sistema.
+          </p>
+          <ul class="experience-highlights">
+            <li>Pipeline de agentes com LangGraph (discovery, mapping, generator e extractor) que lê a documentação da API do ERP, gera os conectores de integração e extrai os dados sem código específico por sistema.</li>
+            <li>Normalização de notas fiscais, contas a receber, contas a pagar e clientes em um modelo de dados canônico, com integrações com Conta Azul (OAuth2) e Omie.</li>
+            <li>Múltiplos provedores de LLM (OpenAI, Anthropic e Ollama) configuráveis por agente, scraping com Playwright e armazenamento dos dados brutos no S3.</li>
+            <li>Painel em React com tRPC para gerenciar clientes, acompanhar a execução dos pipelines etapa por etapa e consultar indicadores financeiros, com testes em Vitest.</li>
+          </ul>
+          <ul class="experience-tags">
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Node.js</li>
+            <li>tRPC</li>
+            <li>LangGraph</li>
+            <li>LangChain</li>
+            <li>Python</li>
+            <li>Playwright</li>
+            <li>MySQL</li>
+            <li>Docker</li>
+          </ul>
+        </div>
+      </div>
     </div>
     <hr>
     <div id="projects">
       <h1>Meus Projetos</h1>
     
     <div id="projects-links">
-      <a href="https://github.com/coalatz/appRace" target="_blank">App Race</a>
-      <a href="https://github.com/coalatz/belezasQxd" target="_blank" rel="">Belezas Quixada</a>
-      <a href="https://github.com/coalatz/RestApi_BookStore" target="_blank">Book Store</a>
-       <a href="https://github.com/coalatz/linktree" target="_blank">Linktree</a>
-       <a href="https://www.zentrixcode.com.br" target="_blank">Zentrix Code</a>
+      <h2 class="projects-group-title">Sistemas</h2>
+      <div class="projects-grid">
+        <article class="project-card project-card--featured">
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="pulse-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://github.com/coalatz/hiperautos-logs/tree/develop" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>Hiperautos Log Monitor</h3>
+          <p>Stack de observabilidade para ambientes Docker. O Vector coleta os logs dos containers em tempo real, uma API em Spring Boot analisa cada ocorrência com IA apontando categoria, causa e solução, e o Grafana exibe tudo em dashboards. Imagens publicadas automaticamente via GitHub Actions.</p>
+          <ul class="project-tags">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>IA (Groq)</li>
+            <li>PostgreSQL</li>
+            <li>Grafana</li>
+            <li>Vector</li>
+            <li>Docker</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--featured">
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="speedometer-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://apprace-3.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Swagger</a>
+              <a href="https://github.com/coalatz/appRace" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>API</a>
+              <a href="https://github.com/coalatz/front_race" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Front</a>
+            </div>
+          </div>
+          <h3>Race</h3>
+          <p>Sistema full stack para gestão de corredores e treinos. API REST em Spring Boot com documentação Swagger, tratamento global de erros e testes, consumida por um front-end em React.</p>
+          <ul class="project-tags">
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>React</li>
+            <li>Swagger</li>
+            <li>JUnit</li>
+            <li>Docker</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="projects-group-title">Sites</h2>
+      <div class="projects-grid projects-grid--sites" data-swipe-track>
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">trap-xi.vercel.app</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/trap-1.jpg" alt="Tela de entrada do site TRAPXHOLICX" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-2.jpg" alt="Página inicial do TRAPXHOLICX com contagem regressiva" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-3.jpg" alt="Seção do evento no TRAPXHOLICX" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/trap-4.jpg" alt="Seção Quem somos do TRAPXHOLICX" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="flash-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://trap-xi.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a href="https://github.com/coalatz/trap" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>TRAPXHOLICX</h3>
+          <p>Site de evento com identidade visual imersiva, tela de entrada interativa, galeria e divulgação das edições, pensado primeiro para o celular.</p>
+          <ul class="project-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">liz-lilac.vercel.app</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/liz-1.jpg" alt="Tela de entrada do convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-2.jpg" alt="Página inicial do convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-3.jpg" alt="Seção da história no convite Clara Liz" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/liz-4.jpg" alt="Formulário de confirmação de presença do convite Clara Liz" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="gift-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://liz-lilac.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a href="https://github.com/coalatz/liz" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
+            </div>
+          </div>
+          <h3>Convite Clara Liz</h3>
+          <p>Convite de aniversário interativo e responsivo, com confirmação de presença direto pelo WhatsApp.</p>
+          <ul class="project-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="project-card project-card--site">
+          <div class="project-preview" data-carousel>
+            <div class="preview-bar">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-url">zentrixcode.com.br</span>
+            </div>
+            <div class="preview-slides">
+                <img src="assets/previews/zentrix-1.jpg" alt="Seção Sobre do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-2.jpg" alt="Serviços do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-3.jpg" alt="Missão do site Zentrix Code" loading="lazy" width="960" height="600" />
+                <img src="assets/previews/zentrix-4.jpg" alt="Soluções do site Zentrix Code" loading="lazy" width="960" height="600" />
+            </div>
+            <div class="preview-nav"></div>
+          </div>
+          <div class="project-top">
+            <span class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></span>
+            <div class="project-actions">
+              <a href="https://www.zentrixcode.com.br" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+            </div>
+          </div>
+          <h3>Zentrix Code</h3>
+          <p>Site institucional de empresa de tecnologia, com apresentação de serviços, missão e contato pelo WhatsApp.</p>
+        </article>
+      </div>
     </div>
     </div>
     
@@ -132,12 +329,14 @@
       </div>
 
       <div class="skill-item">
-        <img src="assets/icons8-merge-git-50.png" alt="Git Icon">
+        <img src="assets/icons8-merge-git-50.png" alt="Git Flow Icon">
         <p>Git Flow</p>
       </div>
     </div>
-    
-  
+    </div>
+    </div>
+
+    <script src="script.js" defer></script>
 
     <script
       type="module"
