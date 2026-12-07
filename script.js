@@ -69,7 +69,31 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
     dots.appendChild(button)
     return button
   })
-  track.after(dots)
+  const goTo = (i) => {
+    const card = cards[Math.max(0, Math.min(cards.length - 1, i))]
+    track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" })
+  }
+  const arrow = (dir, label, icon) => {
+    const button = document.createElement("button")
+    button.type = "button"
+    button.className = `swipe-arrow swipe-arrow--${dir}`
+    button.setAttribute("aria-label", label)
+    button.innerHTML = `<ion-icon name="${icon}"></ion-icon>`
+    return button
+  }
+  const prev = arrow("prev", "Site anterior", "chevron-back-outline")
+  const next = arrow("next", "Próximo site", "chevron-forward-outline")
+  let current = 0
+  prev.addEventListener("click", () => goTo(current - 1))
+  next.addEventListener("click", () => goTo(current + 1))
+  const wrap = document.createElement("div")
+  wrap.className = "swipe-wrap"
+  track.before(wrap)
+  wrap.append(track, prev, next)
+  const nav = document.createElement("div")
+  nav.className = "swipe-nav"
+  nav.append(dots)
+  wrap.after(nav)
 
   const update = () => {
     const center = track.scrollLeft + track.clientWidth / 2
@@ -82,13 +106,16 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
       b.classList.toggle("is-active", i === active)
       b.setAttribute("aria-current", i === active ? "true" : "false")
     })
+    current = active
+    prev.disabled = active === 0
+    next.disabled = active === cards.length - 1
   }
   let raf = null
   track.addEventListener("scroll", () => {
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(update)
   }, { passive: true })
-  window.addEventListener("resize", update)
+  window.addEventListener("resize", () => goTo(current))
   update()
 })
 
@@ -144,21 +171,56 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
     start()
   })
 
-  const outerTrack = carousel.closest("[data-swipe-track]")
-  const outerScrolls = () => outerTrack && outerTrack.scrollWidth > outerTrack.clientWidth + 4
-
+  const slidesBox = carousel.querySelector(".preview-slides")
   let touchX = null
-  carousel.addEventListener("touchstart", (e) => (touchX = outerScrolls() ? null : e.touches[0].clientX), { passive: true })
-  carousel.addEventListener("touchend", (e) => {
+  let touchY = null
+  let dragging = false
+  carousel.addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX
+    touchY = e.touches[0].clientY
+    dragging = false
+    slidesBox.style.transition = "none"
+    stop()
+  }, { passive: true })
+  carousel.addEventListener("touchmove", (e) => {
+    if (touchX === null) return
+    const dx = e.touches[0].clientX - touchX
+    const dy = e.touches[0].clientY - touchY
+    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) dragging = true
+    if (dragging) slidesBox.style.transform = `translateX(${dx * 0.35}px)`
+  }, { passive: true })
+  const endTouch = (e) => {
     if (touchX === null) return
     const dx = e.changedTouches[0].clientX - touchX
-    if (Math.abs(dx) > 40) {
-      show(current + (dx < 0 ? 1 : -1))
-      restart()
+    if (dragging && Math.abs(dx) > 40) {
+      const dir = dx < 0 ? 1 : -1
+      const offset = dx * 0.35
+      const leaving = slides[current]
+      slidesBox.style.transition = "none"
+      slidesBox.style.transform = ""
+      show(current + dir)
+      const entering = slides[current]
+      if (!reduceMotion && leaving.animate) {
+        const ease = "cubic-bezier(0.22, 1, 0.36, 1)"
+        leaving.animate(
+          [{ transform: `translateX(${offset}px) scale(1)`, opacity: 1 }, { transform: `translateX(${-dir * 45}%) scale(0.92)`, opacity: 0 }],
+          { duration: 520, easing: ease }
+        )
+        entering.animate(
+          [{ transform: `translateX(${dir * 60}%) scale(1.04)`, opacity: 0.4, filter: "blur(4px)" }, { transform: "translateX(0) scale(1)", opacity: 1, filter: "blur(0)" }],
+          { duration: 560, easing: ease }
+        )
+      }
+    } else {
+      slidesBox.style.transition = "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)"
+      slidesBox.style.transform = ""
     }
     touchX = null
-  })
-
+    dragging = false
+    restart()
+  }
+  carousel.addEventListener("touchend", endTouch)
+  carousel.addEventListener("touchcancel", endTouch)
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(
       ([entry]) => {

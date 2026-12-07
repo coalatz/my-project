@@ -498,7 +498,7 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
 @media (hover: none) { .project-card { transform: none !important; } }
 
 .projects-grid--sites { position: relative; }
-.swipe-dots { display: none; }
+.swipe-nav { display: none; }
 
 @media (max-width: 640px) {
   .projects-grid--sites {
@@ -506,17 +506,45 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
     gap: 14px;
     margin: 0 calc(-1 * var(--pad-x));
     padding: 4px var(--pad-x) 10px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+    overflow-x: hidden;
+    touch-action: pan-y;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 var(--pad-x);
     scrollbar-width: none;
     perspective: none;
-    -webkit-overflow-scrolling: touch;
   }
   .projects-grid--sites::-webkit-scrollbar { display: none; }
   .projects-grid--sites > .project-card { flex: 0 0 86%; scroll-snap-align: center; scroll-snap-stop: always; }
-  .swipe-dots { display: flex; justify-content: center; gap: 0; margin-top: 6px; }
+  .swipe-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+  .swipe-dots { display: flex; justify-content: center; gap: 0; }
+  .swipe-wrap { position: relative; margin: 0 calc(-1 * var(--pad-x)); }
+  .swipe-wrap .projects-grid--sites { margin: 0; padding: 4px 9% 10px; scroll-padding: 0 9%; }
+  .swipe-wrap .projects-grid--sites > .project-card { flex-basis: 100%; }
+  .swipe-arrow {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #ffffff;
+    font-size: 30px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity 0.3s, transform 0.3s var(--ease);
+  }
+  .swipe-arrow--prev { left: calc(9% - 20px); }
+  .swipe-arrow--next { right: calc(9% - 20px); }
+  .swipe-arrow { -webkit-tap-highlight-color: transparent; outline: none; }
+  .swipe-arrow:active { transform: translateY(-50%) scale(0.85); }
+  .swipe-arrow:focus:not(:focus-visible) { outline: none; }
+  .swipe-arrow:disabled { opacity: 0; pointer-events: none; }
+  .swipe-arrow:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; }
   .swipe-dots button {
     display: grid;
     place-items: center;
@@ -594,3 +622,5 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   .marquee-track { flex-wrap: wrap; width: auto; }
   .marquee-track[aria-hidden], .marquee-track .clone { display: none; }
 }
+
+button { -webkit-tap-highlight-color: transparent; }
