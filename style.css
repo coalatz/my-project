@@ -243,7 +243,7 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
 }
 .experience-item:first-child::before { background: var(--a1); }
 .experience-item--education::before { border-radius: 3px; transform: rotate(45deg) scale(0.9); }
-.experience-item:hover { box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8); }
+@media (hover: hover) { .experience-item:hover { box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8); } }
 .experience-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 .experience-header h2 { font-family: "Sora", "Inter", sans-serif; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
 .experience-period {
@@ -316,11 +316,13 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.4s;
 }
 .project-card--featured { grid-column: 1 / -1; }
-.project-card:hover {
-  background:
-    linear-gradient(160deg, rgba(66, 74, 92, 0.85), rgba(46, 52, 66, 0.85)) padding-box,
-    var(--grad) border-box;
-  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+@media (hover: hover) {
+  .project-card:hover {
+    background:
+      linear-gradient(160deg, rgba(66, 74, 92, 0.85), rgba(46, 52, 66, 0.85)) padding-box,
+      var(--grad) border-box;
+    box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+  }
 }
 
 .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
@@ -336,7 +338,7 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
   background: var(--grad);
   transition: transform 0.5s var(--ease);
 }
-.project-card:hover .project-icon { transform: translateZ(30px) rotate(-6deg) scale(1.06); }
+@media (hover: hover) { .project-card:hover .project-icon { transform: translateZ(30px) rotate(-6deg) scale(1.06); } }
 
 .project-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .project-actions a {
@@ -477,7 +479,7 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
 .skill-item img { width: 30px; height: 30px; }
 .skill-item img[src*="next.js"] { filter: invert(1); }
 .skill-item p { color: var(--text-soft); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
-.skill-item:hover { transform: translateY(-3px); border-color: rgba(122, 162, 247, 0.45); background: rgba(122, 162, 247, 0.07); }
+@media (hover: hover) { .skill-item:hover { transform: translateY(-3px); border-color: rgba(122, 162, 247, 0.45); background: rgba(122, 162, 247, 0.07); } }
 
 a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
 
@@ -609,6 +611,8 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   #right-column::before, #right-column::after { animation: none; filter: blur(80px); }
   #left-column, .project-card, .experience-item { backdrop-filter: none; -webkit-backdrop-filter: none; }
   #left-column img { animation: spin 6s linear infinite; }
+  #left-column h1 { animation: none; background: none; -webkit-text-fill-color: #fff; }
+  .js .reveal { filter: none; }
 }
 
 @media (max-width: 480px) {
@@ -627,7 +631,7 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   .marquee-track[aria-hidden], .marquee-track .clone { display: none; }
 }
 
-button { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }
 
 #cv-button {
   display: inline-flex;
@@ -730,12 +734,14 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid transparent;
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.4s;
 }
-.service-card:hover {
-  transform: translateY(-4px);
-  background:
-    linear-gradient(160deg, rgba(59, 66, 81, 0.75), rgba(42, 48, 61, 0.75)) padding-box,
-    var(--grad) border-box;
-  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+@media (hover: hover) {
+  .service-card:hover {
+    transform: translateY(-4px);
+    background:
+      linear-gradient(160deg, rgba(59, 66, 81, 0.75), rgba(42, 48, 61, 0.75)) padding-box,
+      var(--grad) border-box;
+    box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+  }
 }
 .service-icon {
   display: grid;
