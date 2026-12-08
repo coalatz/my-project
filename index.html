@@ -18,7 +18,7 @@
   <body>
     <div id="main-container">
         <div id="left-column">
-            <img src="assets/avatar-light.png" alt="Foto de Eduardo Alves" />
+            <img src="assets/avatar-light.png?v=3" alt="Foto de Eduardo Alves" />
             <h1>Eduardo Alves</h1>
 
             <div id="phrase">
@@ -40,8 +40,13 @@
             <a href="mailto:eduardobnb1@gmail.com" aria-label="E-mail">
                 <ion-icon name="mail-outline"></ion-icon>
             </a>
-            </div>   
-          </div>   
+            </div>
+
+            <a id="cv-button" href="assets/Curriculo_Carlos_Eduardo_Full_Stack.pdf" target="_blank" rel="noopener noreferrer">
+                <ion-icon name="download-outline"></ion-icon>
+                Baixar currículo
+            </a>
+          </div>
         <div id = "right-column">
         <div id="description">
         <h1>Desenvolvedor full stack</h1>
@@ -117,6 +122,22 @@
             <li>Docker</li>
           </ul>
         </div>
+
+        <div class="experience-item experience-item--education">
+          <div class="experience-header">
+            <h2>Tecnologia em Redes de Computadores</h2>
+            <span class="experience-period">2022 — 2025</span>
+          </div>
+          <p class="experience-company">Universidade Federal do Ceará (UFC)</p>
+          <p class="experience-description">
+            Graduação com base em infraestrutura, protocolos, segurança e administração de redes, a mesma base que hoje sustenta meu trabalho com cloud, VPNs e DevOps.
+          </p>
+          <ul class="experience-tags">
+            <li>Redes de Computadores</li>
+            <li>Infraestrutura</li>
+            <li>Segurança</li>
+          </ul>
+        </div>
       </div>
     </div>
     <hr>
@@ -135,6 +156,26 @@
           </div>
           <h3>Hiperautos Log Monitor</h3>
           <p>Stack de observabilidade para ambientes Docker. O Vector coleta os logs dos containers em tempo real, uma API em Spring Boot analisa cada ocorrência com IA apontando categoria, causa e solução, e o Grafana exibe tudo em dashboards. Imagens publicadas automaticamente via GitHub Actions.</p>
+          <div class="project-case">
+            <ol class="case-flow" aria-label="Fluxo da arquitetura">
+              <li><ion-icon name="cube-outline"></ion-icon><span>Containers</span></li>
+              <li><ion-icon name="git-network-outline"></ion-icon><span>Vector</span></li>
+              <li><ion-icon name="server-outline"></ion-icon><span>API Spring Boot</span></li>
+              <li><ion-icon name="sparkles-outline"></ion-icon><span>Análise com IA</span></li>
+              <li><ion-icon name="layers-outline"></ion-icon><span>PostgreSQL</span></li>
+              <li><ion-icon name="bar-chart-outline"></ion-icon><span>Grafana</span></li>
+            </ol>
+            <div class="case-decisions">
+              <h4>Decisões técnicas</h4>
+              <ul>
+                <li><strong>Ingestão não bloqueante:</strong> a API responde 202 na hora e a análise com IA roda em um pool de threads dedicado.</li>
+                <li><strong>Proteção contra sobrecarga:</strong> pool limitado com fila de 200 eventos. Quando lota, a API devolve 503 em vez de travar o servidor.</li>
+                <li><strong>Nenhum log se perde:</strong> se a IA falhar, o evento é salvo com o log original e marcado para revisão manual.</li>
+                <li><strong>Resposta estruturada:</strong> a IA devolve JSON com status, categoria, resumo e ação sugerida, pronto para filtros e gráficos.</li>
+                <li><strong>Deploy simples:</strong> coleta opt-in por label nos containers e imagens publicadas no Docker Hub pelo CI. Em produção, sobe com um único docker compose.</li>
+              </ul>
+            </div>
+          </div>
           <ul class="project-tags">
             <li>Java</li>
             <li>Spring Boot</li>
@@ -188,7 +229,7 @@
           <div class="project-top">
             <span class="project-icon"><ion-icon name="flash-outline"></ion-icon></span>
             <div class="project-actions">
-              <a href="https://trap-xi.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a class="action-primary" href="https://trap-xi.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
               <a href="https://github.com/coalatz/trap" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
             </div>
           </div>
@@ -218,7 +259,7 @@
           <div class="project-top">
             <span class="project-icon"><ion-icon name="gift-outline"></ion-icon></span>
             <div class="project-actions">
-              <a href="https://liz-lilac.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a class="action-primary" href="https://liz-lilac.vercel.app" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
               <a href="https://github.com/coalatz/liz" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon>Código</a>
             </div>
           </div>
@@ -248,7 +289,7 @@
           <div class="project-top">
             <span class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></span>
             <div class="project-actions">
-              <a href="https://www.zentrixcode.com.br" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
+              <a class="action-primary" href="https://www.zentrixcode.com.br" target="_blank" rel="noopener noreferrer"><ion-icon name="open-outline"></ion-icon>Ver site</a>
             </div>
           </div>
           <h3>Zentrix Code</h3>
@@ -257,7 +298,99 @@
       </div>
     </div>
     </div>
-    
+
+    <hr>
+    <div id="services">
+      <h1>Serviços</h1>
+      <p class="services-intro">Também desenvolvo projetos como freelancer. Você fala direto com quem desenvolve, do primeiro contato até a entrega.</p>
+
+      <div class="services-grid" data-swipe-track>
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="browsers-outline"></ion-icon></span>
+          <h3>Sites e landing pages</h3>
+          <p>Sites institucionais, landing pages e convites digitais, rápidos e pensados primeiro para o celular.</p>
+          <ul>
+            <li>Design sob medida, sem template</li>
+            <li>Otimizado para celular e para o Google</li>
+            <li>Domínio e hospedagem configurados</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="server-outline"></ion-icon></span>
+          <h3>APIs e sistemas sob medida</h3>
+          <p>Back-end robusto para o núcleo do seu negócio, com regras bem definidas, segurança e testes.</p>
+          <ul>
+            <li>APIs REST em Java/Spring ou Node.js</li>
+            <li>PostgreSQL, MySQL ou MongoDB</li>
+            <li>Testes automatizados e documentação</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="git-network-outline"></ion-icon></span>
+          <h3>Microsserviços e mensageria</h3>
+          <p>Arquiteturas orientadas a eventos para sistemas que precisam crescer sem travar.</p>
+          <ul>
+            <li>Microsserviços em TypeScript e Java</li>
+            <li>Comunicação assíncrona com mensageria</li>
+            <li>Processamento em segundo plano e filas</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="sparkles-outline"></ion-icon></span>
+          <h3>IA aplicada</h3>
+          <p>Inteligência artificial integrada ao sistema para resolver problemas reais, não só um chatbot genérico.</p>
+          <ul>
+            <li>Agentes com LangGraph e LangChain</li>
+            <li>OpenAI, Anthropic ou modelos locais</li>
+            <li>Extração e análise automática de dados</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
+          <h3>Integrações e automações</h3>
+          <p>Sistemas conversando entre si e tarefas repetitivas rodando sozinhas.</p>
+          <ul>
+            <li>Integração com ERPs e APIs externas</li>
+            <li>Webhooks e fluxos com Node&#8209;RED</li>
+            <li>Sincronização e normalização de dados</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="cloud-done-outline"></ion-icon></span>
+          <h3>Infraestrutura e DevOps</h3>
+          <p>Aplicação no ar com segurança, deploy automatizado e monitoramento para saber quando algo dá errado.</p>
+          <ul>
+            <li>AWS, Docker, CapRover e Nginx</li>
+            <li>Redes seguras e VPNs</li>
+            <li>CI/CD, logs e monitoramento</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-icon"><ion-icon name="construct-outline"></ion-icon></span>
+          <h3>Refatoração e manutenção</h3>
+          <p>Sistemas existentes mais rápidos, organizados e fáceis de evoluir, sem parar o que já funciona.</p>
+          <ul>
+            <li>Refatoração de código legado</li>
+            <li>Correção de gargalos de performance</li>
+            <li>Cobertura de testes antes de mudar</li>
+          </ul>
+        </article>
+      </div>
+      <h2 class="projects-group-title">Como funciona</h2>
+      <ol class="process-steps">
+        <li><strong>Conversa</strong><span>Entendo o problema e o objetivo antes de falar em tecnologia.</span></li>
+        <li><strong>Proposta</strong><span>Escopo, prazo e valor definidos por escrito antes de começar.</span></li>
+        <li><strong>Desenvolvimento</strong><span>Você acompanha tudo por um link de prévia atualizado a cada etapa.</span></li>
+        <li><strong>Entrega</strong><span>Projeto no ar, com o código e os acessos entregues a você.</span></li>
+      </ol>
+    </div>
+
     <hr>
     <div id="hard-skills">
       <h1>Tecnologias</h1>
@@ -333,8 +466,14 @@
         <p>Git Flow</p>
       </div>
     </div>
+
     </div>
     </div>
+
+    <a id="whatsapp-float" href="https://wa.me/5588997090330?text=Ol%C3%A1%20Eduardo%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+      <span>Orçamento</span>
+    </a>
 
     <script src="script.js" defer></script>
 
