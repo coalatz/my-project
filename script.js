@@ -296,13 +296,14 @@ if (!reduceMotion) {
     const s = document.createElement("span")
     const dur = 22 + Math.random() * 20
     s.textContent = symbols[i % symbols.length]
-    s.style.setProperty("--x", `${(i / count) * 100 + Math.random() * (100 / count)}vw`)
+    const span = small ? 70 : 100
+    s.style.setProperty("--x", `${(100 - span) / 2 + (i / count) * span + Math.random() * (span / count)}vw`)
     s.style.setProperty("--size", `${(small ? 12 : 14) + Math.random() * (small ? 8 : 14)}px`)
     s.style.setProperty("--dur", `${dur}s`)
     s.style.setProperty("--delay", `${-Math.random() * dur}s`)
     s.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`)
     s.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`)
-    s.style.setProperty("--alpha", (small ? 0.08 + Math.random() * 0.06 : 0.22 + Math.random() * 0.2).toFixed(2))
+    s.style.setProperty("--alpha", (small ? 0.4 + Math.random() * 0.2 : 0.22 + Math.random() * 0.2).toFixed(2))
     layer.appendChild(s)
   }
   document.body.prepend(layer)
