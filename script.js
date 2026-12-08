@@ -37,22 +37,30 @@ reversed.forEach((item) => trackB.appendChild(makeClone(item)))
 reversed.forEach((item) => trackB.appendChild(makeClone(item)))
 icons.append(trackA, trackB)
 
-document.querySelectorAll(".experience-item").forEach((item, i) => {
-  const list = item.querySelector(".experience-highlights")
-  if (!list) return
-  list.id = `experience-details-${i}`
+const addDetailsToggle = (item, details, id, closedLabel) => {
+  details.id = id
   const toggle = document.createElement("button")
   toggle.type = "button"
   toggle.className = "experience-toggle"
-  toggle.setAttribute("aria-controls", list.id)
+  toggle.setAttribute("aria-controls", details.id)
   toggle.setAttribute("aria-expanded", "false")
-  toggle.innerHTML = '<span>Ver detalhes</span><ion-icon name="chevron-down-outline"></ion-icon>'
+  toggle.innerHTML = `<span>${closedLabel}</span><ion-icon name="chevron-down-outline"></ion-icon>`
   toggle.addEventListener("click", () => {
     const open = item.classList.toggle("is-open")
     toggle.setAttribute("aria-expanded", String(open))
-    toggle.querySelector("span").textContent = open ? "Ver menos" : "Ver detalhes"
+    toggle.querySelector("span").textContent = open ? "Ver menos" : closedLabel
   })
-  list.after(toggle)
+  details.after(toggle)
+}
+
+document.querySelectorAll(".experience-item").forEach((item, i) => {
+  const list = item.querySelector(".experience-highlights")
+  if (list) addDetailsToggle(item, list, `experience-details-${i}`, "Ver detalhes")
+})
+
+document.querySelectorAll(".project-case").forEach((item, i) => {
+  const decisions = item.querySelector(".case-decisions")
+  if (decisions) addDetailsToggle(item, decisions, `case-details-${i}`, "Ver decisões técnicas")
 })
 
 document.querySelectorAll("[data-swipe-track]").forEach((track) => {
@@ -81,8 +89,8 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
     button.innerHTML = `<ion-icon name="${icon}"></ion-icon>`
     return button
   }
-  const prev = arrow("prev", "Site anterior", "chevron-back-outline")
-  const next = arrow("next", "Próximo site", "chevron-forward-outline")
+  const prev = arrow("prev", "Anterior", "chevron-back-outline")
+  const next = arrow("next", "Próximo", "chevron-forward-outline")
   let current = 0
   prev.addEventListener("click", () => goTo(current - 1))
   next.addEventListener("click", () => goTo(current + 1))
@@ -237,10 +245,13 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
 
 ;[
   ["#description h1, #description p", 100],
-  ["#experience h1, #projects h1, #hard-skills h1", 0],
+  ["#experience h1, #projects h1, #services h1, #hard-skills h1", 0],
   [".experience-item", 120],
   [".projects-group-title", 0],
   [".project-card", 90],
+  [".services-intro", 0],
+  [".service-card", 110],
+  [".process-steps li", 90],
   ["#icons", 0],
   ["hr", 0],
 ].forEach(([selector, step]) => {
@@ -281,4 +292,34 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
       card.style.setProperty("--rx", "0deg")
     })
   })
+}
+
+const whatsappFloat = document.getElementById("whatsapp-float")
+if (whatsappFloat) {
+  const updateFloat = () => whatsappFloat.classList.toggle("is-visible", window.scrollY > 500)
+  window.addEventListener("scroll", updateFloat, { passive: true })
+  updateFloat()
+}
+
+if (!reduceMotion) {
+  const symbols = ["{ }", "</>", "=>", ";", "( )", "[ ]", "&&", "//", "#", "</>", "{ }", "=>"]
+  const layer = document.createElement("div")
+  layer.id = "floating-code"
+  layer.setAttribute("aria-hidden", "true")
+  const small = window.matchMedia("(max-width: 900px)").matches
+  const count = small ? 7 : 16
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span")
+    const dur = 22 + Math.random() * 20
+    s.textContent = symbols[i % symbols.length]
+    s.style.setProperty("--x", `${(i / count) * 100 + Math.random() * (100 / count)}vw`)
+    s.style.setProperty("--size", `${(small ? 12 : 14) + Math.random() * (small ? 8 : 14)}px`)
+    s.style.setProperty("--dur", `${dur}s`)
+    s.style.setProperty("--delay", `${-Math.random() * dur}s`)
+    s.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`)
+    s.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`)
+    s.style.setProperty("--alpha", (small ? 0.08 + Math.random() * 0.06 : 0.22 + Math.random() * 0.2).toFixed(2))
+    layer.appendChild(s)
+  }
+  document.body.prepend(layer)
 }
