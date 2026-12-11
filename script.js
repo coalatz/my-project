@@ -71,15 +71,24 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
     const button = document.createElement("button")
     button.type = "button"
     button.setAttribute("aria-label", `Ver ${card.querySelector("h3").textContent} (${i + 1} de ${cards.length})`)
-    button.addEventListener("click", () => {
-      track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" })
-    })
+    button.addEventListener("click", () => goTo(i))
     dots.appendChild(button)
     return button
   })
+  const wide = window.matchMedia("(min-width: 641px)")
+  const isRow = () => wide.matches && track.classList.contains("projects-grid--sites")
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft
+  const lastIndex = () => {
+    if (!isRow()) return cards.length - 1
+    const style = getComputedStyle(track)
+    const inner = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+    return Math.max(0, cards.length - Math.round((inner + parseFloat(style.columnGap)) / step()))
+  }
   const goTo = (i) => {
-    const card = cards[Math.max(0, Math.min(cards.length - 1, i))]
-    track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" })
+    const index = Math.max(0, Math.min(lastIndex(), i))
+    const card = cards[index]
+    const left = isRow() ? index * step() : card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2
+    track.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" })
   }
   const arrow = (dir, label, icon) => {
     const button = document.createElement("button")
@@ -105,25 +114,32 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
 
   const update = () => {
     const center = track.scrollLeft + track.clientWidth / 2
+    const last = lastIndex()
     let active = 0
-    cards.forEach((card, i) => {
-      const c = card.offsetLeft + card.offsetWidth / 2
-      if (Math.abs(c - center) < Math.abs(cards[active].offsetLeft + cards[active].offsetWidth / 2 - center)) active = i
-    })
+    if (isRow()) active = Math.min(last, Math.round(track.scrollLeft / step()))
+    else
+      cards.forEach((card, i) => {
+        const c = card.offsetLeft + card.offsetWidth / 2
+        if (Math.abs(c - center) < Math.abs(cards[active].offsetLeft + cards[active].offsetWidth / 2 - center)) active = i
+      })
     buttons.forEach((b, i) => {
+      b.hidden = i > last
       b.classList.toggle("is-active", i === active)
       b.setAttribute("aria-current", i === active ? "true" : "false")
     })
     current = active
     prev.disabled = active === 0
-    next.disabled = active === cards.length - 1
+    next.disabled = active >= last
   }
   let raf = null
   track.addEventListener("scroll", () => {
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(update)
   }, { passive: true })
-  window.addEventListener("resize", () => goTo(current))
+  window.addEventListener("resize", () => {
+    goTo(current)
+    update()
+  })
   update()
 })
 

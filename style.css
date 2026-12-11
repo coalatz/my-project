@@ -584,6 +584,54 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   .swipe-dots button:focus-visible { outline: 2px solid var(--a1); outline-offset: -4px; border-radius: 8px; }
 }
 
+@media (min-width: 641px) {
+  .swipe-wrap .projects-grid--sites ~ .swipe-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 40%;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(122, 162, 247, 0.35);
+    background: rgba(28, 34, 44, 0.94);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.9);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: opacity 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+  }
+  .swipe-wrap .projects-grid--sites ~ .swipe-arrow--prev { left: -20px; }
+  .swipe-wrap .projects-grid--sites ~ .swipe-arrow--next { right: -20px; }
+  .swipe-wrap .projects-grid--sites ~ .swipe-arrow:hover { border-color: var(--a1); transform: scale(1.08); }
+  .swipe-wrap .projects-grid--sites ~ .swipe-arrow:disabled { opacity: 0; pointer-events: none; }
+  .swipe-wrap:has(.projects-grid--sites) { position: relative; }
+  .swipe-wrap .projects-grid--sites {
+    display: flex;
+    margin: -12px -16px -40px;
+    padding: 12px 16px 40px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .swipe-wrap .projects-grid--sites::-webkit-scrollbar { display: none; }
+  .projects-grid--sites > * { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav { position: relative; display: flex; justify-content: center; margin-top: 10px; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav .swipe-dots { display: flex; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: none; background: none; cursor: pointer; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav button[hidden] { display: none; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); transition: width 0.35s var(--ease), background 0.3s; }
+  .swipe-wrap:has(.projects-grid--sites) + .swipe-nav button.is-active::before { width: 22px; background: var(--a1); }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+  .projects-grid--sites > * { flex-basis: calc((100% - 18px) / 2); }
+}
+
 .experience-toggle { display: none; }
 
 @media (max-width: 640px) {

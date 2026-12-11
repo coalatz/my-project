@@ -4,10 +4,6 @@
   font-display: swap;
 }
 
-@media (min-width: 641px) {
-  .projects-grid--sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .project-card--site {
   --sweep: 1.8s;
   --fade: 0.9s;
