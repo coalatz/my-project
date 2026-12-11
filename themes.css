@@ -4,6 +4,10 @@
   font-display: swap;
 }
 
+@media (min-width: 641px) {
+  .projects-grid--sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .project-card--site {
   --sweep: 1.8s;
   --fade: 0.9s;
@@ -225,6 +229,45 @@
 .skin-orb:nth-child(1) { right: -90px; bottom: -70px; background: radial-gradient(closest-side, rgba(122, 90, 248, 0.28), transparent); }
 .skin-orb:nth-child(2) { left: -110px; bottom: 20px; background: radial-gradient(closest-side, rgba(0, 198, 255, 0.22), transparent); }
 .is-themed .skin-orb { opacity: 1; transform: scale(1); transition: opacity 1.3s var(--ease) 0.6s, transform 1.8s var(--ease) 0.6s; }
+
+.project-card--site[data-theme="aurora"] {
+  --skin-bg:
+    radial-gradient(circle at 100% 100%, rgba(217, 192, 177, 0.55), transparent 48%),
+    linear-gradient(180deg, #f6f2ec 45%, #ece6dd);
+  --skin-border: rgba(38, 35, 32, 0.16);
+  --skin-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.85), 0 0 36px -14px rgba(217, 192, 177, 0.7);
+  --skin-preview-shadow: 0 18px 34px -22px rgba(38, 35, 32, 0.55);
+  --skin-text: #5c554d;
+  --skin-accent: #d9c0b1;
+  --skin-bar: #f6f2ec;
+  --skin-url: #6d7562;
+  --skin-url-bg: rgba(38, 35, 32, 0.06);
+  --skin-link: #262320;
+  --skin-tag-text: #5c554d;
+  --skin-tag-bg: transparent;
+  --skin-tag-border: rgba(38, 35, 32, 0.28);
+  --skin-radius: 0px;
+  --skin-button: linear-gradient(#262320, #262320);
+  --skin-button-shadow: 0 10px 22px -12px rgba(38, 35, 32, 0.8);
+}
+.project-card--site[data-theme="aurora"] .title-skin {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #262320;
+}
+
+.skin-frame {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(109, 117, 98, 0.45);
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.4s, transform 0.5s var(--ease);
+}
+.is-themed .skin-frame { opacity: 1; transform: none; transition: opacity 1.2s var(--ease) 0.7s, transform 1.6s var(--ease) 0.7s; }
 
 @media (hover: none) {
   .project-card--site { --sweep: 1.8s; }

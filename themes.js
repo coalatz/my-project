@@ -13,6 +13,7 @@ const skinDecorations = {
       .map(([x, dur, delay, color]) => `<span class="skin-petal" style="--x:${x};--dur:${dur};--d:${delay};--c:${color}"></span>`)
       .join(""),
   zentrix: `<span class="skin-orb"></span><span class="skin-orb"></span>`,
+  aurora: `<span class="skin-frame"></span>`,
 }
 
 siteCards.forEach((card) => {
@@ -36,6 +37,7 @@ const loadThemeFonts = () => {
   ;[
     "family=Cormorant+Garamond:wght@700&text=Convite%20Clara%20Liz",
     "family=Geist:wght@700&text=Zentrix%20Code",
+    "family=Cormorant+Garamond:ital,wght@1,500&text=Aurora%20Cerimonial",
   ].forEach((query) => {
     const link = document.createElement("link")
     link.rel = "stylesheet"
