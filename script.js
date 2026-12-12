@@ -136,7 +136,10 @@ document.querySelectorAll("[data-swipe-track]").forEach((track) => {
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(update)
   }, { passive: true })
+  let lastWidth = window.innerWidth
   window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWidth) return
+    lastWidth = window.innerWidth
     goTo(current)
     update()
   })
@@ -186,11 +189,13 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
     start()
   }
 
-  carousel.addEventListener("pointerenter", () => {
+  carousel.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return
     hovered = true
     stop()
   })
-  carousel.addEventListener("pointerleave", () => {
+  carousel.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return
     hovered = false
     start()
   })
@@ -198,30 +203,50 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
   const slidesBox = carousel.querySelector(".preview-slides")
   let touchX = null
   let touchY = null
-  let dragging = false
+  let axis = null
+  const resetDrag = (animate) => {
+    slidesBox.style.transition = animate ? "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)" : "none"
+    slidesBox.style.transform = ""
+    touchX = null
+    touchY = null
+    axis = null
+  }
   carousel.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || e.target.closest(".preview-nav")) return
     touchX = e.touches[0].clientX
     touchY = e.touches[0].clientY
-    dragging = false
+    axis = null
     slidesBox.style.transition = "none"
     stop()
   }, { passive: true })
   carousel.addEventListener("touchmove", (e) => {
     if (touchX === null) return
+    if (e.touches.length !== 1) {
+      resetDrag(true)
+      restart()
+      return
+    }
     const dx = e.touches[0].clientX - touchX
     const dy = e.touches[0].clientY - touchY
-    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) dragging = true
-    if (dragging) slidesBox.style.transform = `translateX(${dx * 0.35}px)`
-  }, { passive: true })
+    if (!axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"
+    }
+    if (axis !== "x") return
+    e.preventDefault()
+    e.stopPropagation()
+    const clamped = Math.max(-90, Math.min(90, dx * 0.35))
+    slidesBox.style.transform = `translateX(${clamped}px)`
+  }, { passive: false })
   const endTouch = (e) => {
     if (touchX === null) return
+    const isHorizontal = axis === "x"
     const dx = e.changedTouches[0].clientX - touchX
-    if (dragging && Math.abs(dx) > 40) {
+    if (e.type === "touchend" && isHorizontal && Math.abs(dx) > 40) {
       const dir = dx < 0 ? 1 : -1
-      const offset = dx * 0.35
+      const offset = Math.max(-90, Math.min(90, dx * 0.35))
       const leaving = slides[current]
-      slidesBox.style.transition = "none"
-      slidesBox.style.transform = ""
+      resetDrag(false)
       show(current + dir)
       const entering = slides[current]
       if (!reduceMotion && leaving.animate) {
@@ -236,11 +261,8 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
         )
       }
     } else {
-      slidesBox.style.transition = "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)"
-      slidesBox.style.transform = ""
+      resetDrag(isHorizontal)
     }
-    touchX = null
-    dragging = false
     restart()
   }
   carousel.addEventListener("touchend", endTouch)

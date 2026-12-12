@@ -398,6 +398,7 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
   transform: translateZ(20px);
+  touch-action: pan-y;
 }
 .preview-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
@@ -522,8 +523,11 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
     gap: 14px;
     margin: 0 calc(-1 * var(--pad-x));
     padding: 4px var(--pad-x) 10px;
-    overflow: hidden;
-    touch-action: pan-y;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 var(--pad-x);
     scrollbar-width: none;
@@ -535,7 +539,7 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   .swipe-dots { display: flex; justify-content: center; gap: 0; }
   #services .swipe-nav { margin-bottom: 28px; }
   .swipe-wrap { position: relative; margin: 0 calc(-1 * var(--pad-x)); }
-  .swipe-wrap [data-swipe-track] { margin: 0; padding: 4px 9% 10px; scroll-padding: 0 9%; }
+  .swipe-wrap [data-swipe-track] { display: flex; margin: 0; padding: 4px 9% 10px; scroll-padding: 0 9%; }
   .swipe-wrap [data-swipe-track] > * { flex-basis: 100%; }
   .swipe-arrow {
     position: absolute;
@@ -543,7 +547,7 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
     top: 50%;
     display: grid;
     place-items: center;
-    width: 40px;
+    width: 44px;
     height: 48px;
     padding: 0;
     border: none;
@@ -555,8 +559,8 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
     transform: translateY(-50%);
     transition: opacity 0.3s, transform 0.3s var(--ease);
   }
-  .swipe-arrow--prev { left: calc(9% - 20px); }
-  .swipe-arrow--next { right: calc(9% - 20px); }
+  .swipe-arrow--prev { left: calc(9% - 22px); }
+  .swipe-arrow--next { right: calc(9% - 22px); }
   .swipe-arrow { -webkit-tap-highlight-color: transparent; outline: none; }
   .swipe-arrow:active { transform: translateY(-50%) scale(0.85); }
   .swipe-arrow:focus:not(:focus-visible) { outline: none; }
@@ -890,15 +894,6 @@ a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
   .case-flow li::before { content: counter(flow); position: absolute; top: 5px; left: 7px; font-size: 0.64rem; font-weight: 600; color: var(--text-muted); }
   .case-decisions ul { grid-template-columns: 1fr; }
   .project-case .experience-toggle { margin-top: -6px; }
-  .swipe-wrap .services-grid {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .swipe-wrap .services-grid::-webkit-scrollbar { display: none; }
   #whatsapp-float { right: 14px; bottom: 14px; height: 48px; padding: 0 14px; }
   #whatsapp-float span { display: none; }
 }
