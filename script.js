@@ -152,6 +152,7 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
   const name = carousel.closest(".project-card").querySelector("h3").textContent
   let current = 0
   let timer = null
+  let startTimeout = null
   let visible = false
   let hovered = false
 
@@ -177,6 +178,8 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
   }
 
   const stop = () => {
+    clearTimeout(startTimeout)
+    startTimeout = null
     clearInterval(timer)
     timer = null
   }
@@ -200,82 +203,24 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
     start()
   })
 
-  const slidesBox = carousel.querySelector(".preview-slides")
-  let touchX = null
-  let touchY = null
-  let axis = null
-  const resetDrag = (animate) => {
-    slidesBox.style.transition = animate ? "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)" : "none"
-    slidesBox.style.transform = ""
-    touchX = null
-    touchY = null
-    axis = null
-  }
-  carousel.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1 || e.target.closest(".preview-nav")) return
-    touchX = e.touches[0].clientX
-    touchY = e.touches[0].clientY
-    axis = null
-    slidesBox.style.transition = "none"
-    stop()
-  }, { passive: true })
-  carousel.addEventListener("touchmove", (e) => {
-    if (touchX === null) return
-    if (e.touches.length !== 1) {
-      resetDrag(true)
-      restart()
-      return
-    }
-    const dx = e.touches[0].clientX - touchX
-    const dy = e.touches[0].clientY - touchY
-    if (!axis) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
-      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"
-    }
-    if (axis !== "x") return
-    e.preventDefault()
-    e.stopPropagation()
-    const clamped = Math.max(-90, Math.min(90, dx * 0.35))
-    slidesBox.style.transform = `translateX(${clamped}px)`
-  }, { passive: false })
-  const endTouch = (e) => {
-    if (touchX === null) return
-    const isHorizontal = axis === "x"
-    const dx = e.changedTouches[0].clientX - touchX
-    if (e.type === "touchend" && isHorizontal && Math.abs(dx) > 40) {
-      const dir = dx < 0 ? 1 : -1
-      const offset = Math.max(-90, Math.min(90, dx * 0.35))
-      const leaving = slides[current]
-      resetDrag(false)
-      show(current + dir)
-      const entering = slides[current]
-      if (!reduceMotion && leaving.animate) {
-        const ease = "cubic-bezier(0.22, 1, 0.36, 1)"
-        leaving.animate(
-          [{ transform: `translateX(${offset}px) scale(1)`, opacity: 1 }, { transform: `translateX(${-dir * 45}%) scale(0.92)`, opacity: 0 }],
-          { duration: 520, easing: ease }
-        )
-        entering.animate(
-          [{ transform: `translateX(${dir * 60}%) scale(1.04)`, opacity: 0.4, filter: "blur(4px)" }, { transform: "translateX(0) scale(1)", opacity: 1, filter: "blur(0)" }],
-          { duration: 560, easing: ease }
-        )
-      }
-    } else {
-      resetDrag(isHorizontal)
-    }
-    restart()
-  }
-  carousel.addEventListener("touchend", endTouch)
-  carousel.addEventListener("touchcancel", endTouch)
   if ("IntersectionObserver" in window) {
+    const mobile = window.matchMedia("(max-width: 640px)")
     new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
-        if (visible) setTimeout(start, index * 900)
-        else stop()
+        if (visible) {
+          clearTimeout(startTimeout)
+          const delay = mobile.matches ? 0 : index * 900
+          startTimeout = setTimeout(start, delay)
+        } else {
+          stop()
+        }
       },
       { threshold: 0.4 }
     ).observe(carousel)
+  } else {
+    visible = true
+    start()
   }
 
   show(0)
