@@ -189,7 +189,7 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
       )
       entering.animate(
         [{ transform: `translateX(${dir * 60}%) scale(1.04)`, opacity: 0.4, filter: "blur(4px)" }, { transform: "translateX(0) scale(1)", opacity: 1, filter: "blur(0)" }],
-        { duration: 560, easing: ease }
+        { duration: 820, easing: ease }
       )
     }
   }
