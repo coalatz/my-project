@@ -161,20 +161,37 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
     dot.type = "button"
     dot.setAttribute("aria-label", `${name}: imagem ${i + 1} de ${slides.length}`)
     dot.addEventListener("click", () => {
-      show(i)
+      show(i, i >= current ? 1 : -1)
       restart()
     })
     nav.appendChild(dot)
     return dot
   })
 
-  const show = (i) => {
-    current = (i + slides.length) % slides.length
+  const show = (i, dir = 0) => {
+    const prev = current
+    const next = (i + slides.length) % slides.length
+    const leaving = slides[prev]
+    const entering = slides[next]
+    current = next
     slides.forEach((img, n) => img.classList.toggle("is-active", n === current))
     dots.forEach((dot, n) => {
       dot.classList.toggle("is-active", n === current)
       dot.setAttribute("aria-current", n === current ? "true" : "false")
     })
+    if (dir && next !== prev && !reduceMotion && leaving.animate) {
+      leaving.getAnimations?.().forEach((a) => a.cancel())
+      entering.getAnimations?.().forEach((a) => a.cancel())
+      const ease = "cubic-bezier(0.22, 1, 0.36, 1)"
+      leaving.animate(
+        [{ transform: "translateX(0) scale(1)", opacity: 1 }, { transform: `translateX(${-dir * 45}%) scale(0.92)`, opacity: 0 }],
+        { duration: 520, easing: ease }
+      )
+      entering.animate(
+        [{ transform: `translateX(${dir * 60}%) scale(1.04)`, opacity: 0.4, filter: "blur(4px)" }, { transform: "translateX(0) scale(1)", opacity: 1, filter: "blur(0)" }],
+        { duration: 560, easing: ease }
+      )
+    }
   }
 
   const stop = () => {
@@ -185,7 +202,7 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, index) => {
   }
   const start = () => {
     if (reduceMotion || timer || !visible || hovered) return
-    timer = setInterval(() => show(current + 1), 3200)
+    timer = setInterval(() => show(current + 1, 1), 2200)
   }
   const restart = () => {
     stop()

@@ -424,7 +424,7 @@ body h1 { font-family: "Sora", "Inter", sans-serif; font-weight: 700; letter-spa
   object-position: top;
   opacity: 0;
   transform: scale(1.06);
-  transition: opacity 0.9s var(--ease), transform 4.5s ease-out;
+  transition: opacity 0.5s var(--ease), transform 4.5s ease-out;
 }
 .preview-slides img.is-active { opacity: 1; transform: scale(1); }
 .preview-nav {
